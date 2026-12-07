@@ -65,13 +65,15 @@
       padding: 2rem;
       border-radius: 15px;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       max-width: 600px;
       width: 90%;
+      box-sizing: border-box;
       box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
       margin-top: 1rem;
       position: relative;
-      z-index: 5;
+      z-index: 20;
     }
 
     .controls-container {
@@ -197,6 +199,7 @@
 
     .range-container {
       width: 100%;
+      box-sizing: border-box;
       padding: 10px;
       background: rgba(0, 0, 0, 0.4);
       border-radius: 8px;
@@ -396,39 +399,52 @@
     /* 3D solar system (left side on desktop) */
     #solar-system-container {
       position: fixed;
-      top: 10vh;
-      left: 0vw;
-      width: 450px;
-      height: 65vh; 
-      z-index: 0;
+      top: 56px;
+      left: 14px;
+      width: clamp(260px, 22.5vw, 410px);
+      height: calc(100vh - 162px);
+      min-height: 280px;
+      box-sizing: border-box;
+      background: rgba(8, 12, 24, 0.55);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      z-index: 20;
       pointer-events: auto;
     }
 
     #travel-gateway {
       position: fixed;
-      top: 78vh;
-      left: 20px;
-      width: 410px;
-      z-index: 10;
+      bottom: 14px;
+      top: auto;
+      left: 14px;
+      width: clamp(260px, 22.5vw, 410px);
+      box-sizing: border-box;
+      z-index: 25;
     }
     #btn-open-travel {
       width: 100%;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid #ffd700;
       color: #ffd700;
-      padding: 12px;
-      border-radius: 5px;
+      padding: 11px 12px;
+      border-radius: 8px;
       font-weight: bold;
       text-transform: uppercase;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       text-decoration: none;
       transition: all 0.2s;
+      box-sizing: border-box;
     }
     #btn-open-travel:hover {
       background: #ffd700;
@@ -445,193 +461,174 @@
       height: 100vh;
       background: #050505;
       z-index: 2000;
-      overflow-y: auto;
-      padding: 80px 40px; 
+      overflow: hidden;
+      padding: 0;
       box-sizing: border-box;
       flex-direction: column;
-      align-items: flex-start; 
-      background-image: radial-gradient(circle at 20% 50%, #111 0%, #050505 100%); 
+      align-items: flex-start;
+      background-image: radial-gradient(circle at 20% 50%, #111 0%, #050505 100%);
     }
     .back-btn-ui {
       position: fixed;
-      top: 20px;
-      left: 40px; 
+      top: 16px;
+      left: 16px;
       color: #ffd700;
       text-decoration: none;
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       border: 1px solid #ffd700;
-      padding: 5px 15px;
+      padding: 6px 14px;
       border-radius: 20px;
       cursor: pointer;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(5px);
-      z-index: 2001;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2500;
       transition: all 0.2s;
     }
     .back-btn-ui:hover { background: #ffd700; color: #000; }
-    
+
     .travel-card {
-      width: 200px;
-      min-height: 550px; 
-      background: rgba(255, 215, 0, 0.05); 
-      border: 1px solid #ffd700;
-      padding: 40px 15px;
-      border-radius: 15px;
-      position: relative;
-      margin-top: 20px;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+      width: 260px;
+      min-height: 0;
+      background: rgba(18, 16, 8, 0.82);
+      border: 1px solid rgba(255, 215, 0, 0.65);
+      padding: 0;
+      border-radius: 12px;
+      position: fixed;
+      top: 72px;
+      left: 16px;
+      margin-top: 0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-sizing: border-box;
+      z-index: 2100;
+    }
+    .travel-card .win-body {
+      padding: 14px 15px 16px 15px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .travel-card.collapsed {
-      width: 50px;
-      height: 50px;
+      width: 250px;
+      height: auto;
       min-height: 0;
       padding: 0;
-      border-radius: 50%;
-      cursor: pointer;
-      background: rgba(255, 215, 0, 0.2);
+      border-radius: 12px;
+      background: rgba(25, 21, 8, 0.85);
     }
-    .travel-card.collapsed:hover {
-      background: rgba(255, 215, 0, 0.4);
-      transform: scale(1.1);
-    }
-    .travel-card.collapsed > *:not(.toggle-card-btn) {
+    .travel-card.collapsed .win-body {
       display: none;
     }
-    .toggle-card-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: transparent;
-      border: 1px solid #ffd700;
-      color: #ffd700;
-      border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.2rem;
-      z-index: 10;
-      transition: all 0.2s;
-    }
-    .travel-card.collapsed .toggle-card-btn {
-      position: relative;
-      top: 0;
-      right: 0;
+    .travel-card label { display: block; margin-bottom: 6px; font-size: 0.65rem; color: #ffd700; text-transform: uppercase; opacity: 0.85; letter-spacing: 1px; }
+
+    .travel-card select, .travel-card input {
       width: 100%;
-      height: 100%;
-      border: none;
-      font-size: 1.5rem;
-    }
-    .travel-card h2 { 
-      color: #ffd700; 
-      margin-top: 0; 
-      text-transform: uppercase; 
-      letter-spacing: 2px; 
-      font-size: 0.9rem; 
-      text-align: left;
-      margin-bottom: 30px;
-    }
-    .travel-card label { display: block; margin-bottom: 8px; font-size: 0.65rem; color: #ffd700; text-transform: uppercase; opacity: 0.8; letter-spacing: 1px; }
-    
-    .travel-card select, .travel-card input { 
-      width: 100%; 
-      background: rgba(0,0,0,0.6); 
-      border: 1px solid rgba(255, 215, 0, 0.3); 
-      color: #fff; 
-      padding: 10px 8px; 
-      border-radius: 6px; 
-      font-size: 0.85rem; 
-      box-sizing: border-box; 
-      margin-bottom: 25px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #fff;
+      padding: 9px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      box-sizing: border-box;
+      margin-bottom: 16px;
       outline: none;
     }
     .travel-card select:focus, .travel-card input:focus { border-color: #ffd700; }
-    
-    .speed-row { display: flex; flex-direction: column; gap: 5px; } 
-    
-    #full-calc-btn { 
-      width: 100%; 
-      background: #ffd700; 
-      color: #000; 
-      border: none; 
-      padding: 12px; 
-      border-radius: 6px; 
-      font-weight: bold; 
+
+    .speed-row { display: flex; flex-direction: column; gap: 5px; }
+
+    #full-calc-btn {
+      width: 100%;
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 1px;
-      font-size: 0.85rem; 
-      cursor: pointer; 
-      transition: all 0.2s; 
-      margin-top: auto;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 4px;
     }
     #full-calc-btn:hover { background: #ffea00; box-shadow: 0 0 15px rgba(255,215,0,0.4); }
     #full-calc-btn:active { transform: scale(0.98); }
-    
-    #full-travel-results { 
-      margin-top: 30px; 
-      padding-top: 20px; 
-      border-top: 1px solid rgba(255,215,0,0.2); 
-      display: none; 
+
+    #full-travel-results {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,215,0,0.2);
+      display: none;
     }
-    
+
     .travel-res-box {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      padding: 12px 8px;
+      padding: 10px 8px;
       border-radius: 8px;
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
     .full-res-label { color: #8892b0; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 5px; display: block; }
-    .full-res-val { color: #fff; font-size: 1.1rem; font-weight: bold; text-shadow: 0 0 10px rgba(255,215,0,0.3); }
+    .full-res-val { color: #fff; font-size: 1.05rem; font-weight: bold; text-shadow: 0 0 10px rgba(255,215,0,0.3); }
 
     /* Mode buttons for the 3D view */
     #solar-controls {
       position: absolute;
-      bottom: -20px;
+      bottom: 10px;
       top: auto;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 5px;
-      background: rgba(11, 13, 23, 0.85);
-      padding: 8px;
+      gap: 4px;
+      background: rgba(11, 13, 23, 0.88);
+      padding: 6px;
       border-radius: 8px;
-      border: 1px solid #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.6);
       pointer-events: auto;
-      z-index: 10;
-      width: max-content;
-      max-width: 100%;
+      z-index: 15;
+      width: calc(100% - 16px);
+      max-width: calc(100% - 16px);
       box-sizing: border-box;
       flex-wrap: wrap;
       justify-content: center;
     }
-    #solar-controls .toggle-btn { font-size: 0.65rem; padding: 5px 8px; }
+    #solar-controls .toggle-btn { font-size: 0.65rem; padding: 4px 7px; }
 
     .separator-line { width: 2px; background: rgba(0, 212, 255, 0.4); margin: 0 4px; border-radius: 2px; }
 
     /* Right-side "Galactic context" panel */
     .right-panel {
       position: fixed;
-      top: 10vh;
-      right: 2vw;
-      width: 320px;
+      top: 56px;
+      right: 14px;
+      width: clamp(255px, 21.5vw, 350px);
+      max-height: calc(100vh - 162px);
       background: rgba(11, 13, 23, 0.85);
       padding: 1.5rem;
       border-radius: 15px;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
-      z-index: 5;
+      box-sizing: border-box;
+      z-index: 20;
       color: white;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+    .right-panel .win-body {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
     }
     .right-panel h3 {
       color: #9d4edd;
@@ -701,24 +698,47 @@
       white-space: nowrap;
     }
 
+    @media screen and (min-width: 1201px) {
+      h1, body > h2 {
+        max-width: min(600px, calc(100vw - 2 * clamp(260px, 22.5vw, 410px) - 56px));
+        box-sizing: border-box;
+      }
+    }
+
     @media screen and (max-width: 1200px) {
       #mobile-toggle-btn { display: block; }
+      #dashboard-window-dock { display: none !important; }
       #solar-system-container { display: none; }
-      .container { margin-bottom: 20px; }
+      .container {
+        margin-bottom: 20px;
+        transform: none !important;
+      }
+      .cosmic-window .win-header { display: none; }
+      #travel-calc-view .cosmic-window .win-header { display: flex; }
 
       .right-panel {
         position: relative;
-        top: 0;
-        right: 0;
+        top: 0 !important;
+        left: auto !important;
+        right: 0 !important;
+        bottom: auto !important;
         width: 90%;
         max-width: 600px;
+        max-height: none;
         margin-top: 10px;
         margin-bottom: 80px;
       }
+      body:not(.show-3d-on-mobile) #milky-way-panel { display: flex !important; }
+      body:not(.show-3d-on-mobile) #odometer-window { display: block !important; }
+      body:not(.show-3d-on-mobile) #odometer-window .win-body,
+      body:not(.show-3d-on-mobile) #milky-way-panel .win-body { display: block !important; }
+      body.show-3d-on-mobile #solar-system-container canvas { display: block !important; }
+      body.show-3d-on-mobile #solar-system-container #solar-controls { display: flex !important; }
       #travel-gateway {
         position: relative;
         top: 0;
         left: 0;
+        bottom: auto;
         width: 90%;
         max-width: 600px;
         margin: 40px auto 10px auto;
@@ -731,16 +751,22 @@
       body.show-3d-on-mobile h1,
       body.show-3d-on-mobile h2,
       body.show-3d-on-mobile canvas#starfield {
-        display: none;
+        display: none !important;
       }
 
       body.show-3d-on-mobile #solar-system-container {
-        display: block;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
+        display: block !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100vw !important;
+        height: 100vh !important;
         background-color: #000;
+        border: none;
+        border-radius: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         z-index: 100;
       }
 
@@ -749,6 +775,7 @@
         bottom: auto;
         left: 50%;
         width: 90%;
+        max-width: 90%;
         flex-wrap: wrap;
         justify-content: center;
       }
@@ -870,9 +897,10 @@
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 1px;
-      z-index: 10001;
+      z-index: 2500;
       pointer-events: none;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     #star-viewer-btn {
       position: fixed;
@@ -887,9 +915,10 @@
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 1px;
-      z-index: 10002;
+      z-index: 2500;
       cursor: pointer;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       transition: all 0.2s ease;
     }
     #star-viewer-btn:hover {
@@ -901,36 +930,37 @@
       #star-viewer-btn { display: none !important; }
     }
     .star-viewer-panel {
-      width: 220px;
-      min-height: 550px;
-      background: rgba(0, 212, 255, 0.05);
+      width: 260px;
+      min-height: 0;
+      background: rgba(5, 16, 28, 0.86);
       border: 1px solid rgba(0, 212, 255, 0.5);
-      padding: 40px 15px;
-      border-radius: 15px;
+      padding: 0;
+      border-radius: 12px;
       position: fixed;
       top: 80px;
       right: 15px;
-      box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
       display: none;
       flex-direction: column;
-      transition: all 0.3s ease;
-      backdrop-filter: blur(10px);
-      z-index: 10000;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-sizing: border-box;
+      z-index: 2101;
       color: #00d4ff;
     }
     .star-viewer-panel.active {
       display: flex;
     }
-    .star-viewer-panel h2 {
-      color: #00d4ff;
-      margin-top: 0;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 0.9rem;
-      text-align: left;
-      margin-bottom: 20px;
+    .star-viewer-panel .win-body {
+      padding: 14px 15px 16px 15px;
+      max-height: calc(100vh - 230px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
-    .star-viewer-panel label { display: block; margin-bottom: 8px; font-size: 0.65rem; color: #00d4ff; text-transform: uppercase; opacity: 0.8; letter-spacing: 1px; }
+    .star-viewer-panel.win-collapsed .win-body {
+      display: none;
+    }
+    .star-viewer-panel label { display: block; margin-bottom: 8px; font-size: 0.65rem; color: #00d4ff; text-transform: uppercase; opacity: 0.85; letter-spacing: 1px; }
     .star-viewer-panel select {
       width: 100%;
       background: rgba(0,0,0,0.8);
@@ -940,50 +970,40 @@
       border-radius: 6px;
       font-size: 0.85rem;
       box-sizing: border-box;
-      margin-bottom: 25px;
+      margin-bottom: 14px;
       outline: none;
       cursor: pointer;
     }
     .star-viewer-panel select:focus { border-color: #00d4ff; }
-    .close-panel-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: transparent;
-      border: 1px solid rgba(0, 212, 255, 0.5);
-      color: #00d4ff;
-      border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
     #distance-odometer {
       position: fixed;
       bottom: 15px;
       right: 15px;
-      background: rgba(0, 212, 255, 0.1);
+      min-width: 175px;
+      background: rgba(4, 18, 28, 0.84);
       color: #00d4ff;
-      border: 1px solid rgba(0, 212, 255, 0.3);
-      padding: 10px 15px;
-      border-radius: 8px;
+      border: 1px solid rgba(0, 212, 255, 0.38);
+      padding: 0;
+      border-radius: 10px;
       font-family: 'Orbitron', sans-serif;
       text-align: right;
-      z-index: 10001;
-      pointer-events: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+      z-index: 2102;
+      pointer-events: auto;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-sizing: border-box;
+    }
+    #distance-odometer .win-body {
+      padding: 8px 12px 10px 12px;
     }
     .odo-label {
       font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       display: block;
       margin-bottom: 2px;
-      opacity: 0.8;
+      opacity: 0.85;
     }
     .odo-value {
       font-size: 1.2rem;
@@ -993,6 +1013,271 @@
     .odo-unit {
       font-size: 0.7rem;
       margin-left: 4px;
+    }
+
+    /* Movable & Closable Window Chrome */
+    .win-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.22);
+      background: rgba(0, 212, 255, 0.08);
+      border-radius: 12px 12px 0 0;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      box-sizing: border-box;
+    }
+    .win-header:active,
+    body.is-dragging-window .win-header {
+      cursor: grabbing;
+    }
+    .win-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+    }
+    .win-grip {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.78rem;
+      letter-spacing: -1px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .win-title {
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #00d4ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .win-btn {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.45);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.18s ease;
+    }
+    .win-btn:hover {
+      border-color: #00d4ff;
+      color: #00d4ff;
+      background: rgba(0, 212, 255, 0.15);
+    }
+    .win-btn-close:hover {
+      border-color: #ff4444;
+      color: #ff6666;
+      background: rgba(255, 68, 68, 0.2);
+    }
+
+    #solar-system-container .win-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 16;
+      border-radius: 14px 14px 0 0;
+      background: rgba(8, 12, 24, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #solar-system-container.win-collapsed {
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    #solar-system-container.win-collapsed .win-header {
+      position: relative;
+      border-radius: 14px;
+      border-bottom: none;
+    }
+    #solar-system-container.win-collapsed canvas,
+    #solar-system-container.win-collapsed #solar-controls {
+      display: none !important;
+    }
+
+    .container .win-header {
+      margin: -2rem -2rem 1.25rem -2rem;
+      border-radius: 14px 14px 0 0;
+    }
+    .container.win-collapsed {
+      padding-bottom: 0;
+    }
+    .container.win-collapsed .win-header {
+      margin-bottom: 0;
+      border-radius: 14px;
+      border-bottom: none;
+    }
+    .container.win-collapsed .win-body {
+      display: none;
+    }
+
+    .right-panel .win-header {
+      margin: -1.5rem -1.5rem 1rem -1.5rem;
+      border-radius: 14px 14px 0 0;
+      border-bottom-color: rgba(157, 78, 221, 0.35);
+      background: rgba(157, 78, 221, 0.14);
+    }
+    .right-panel .win-title { color: #c77dff; }
+    .right-panel.win-collapsed {
+      padding-bottom: 0;
+      max-height: none;
+    }
+    .right-panel.win-collapsed .win-header {
+      margin-bottom: 0;
+      border-radius: 14px;
+      border-bottom: none;
+    }
+    .right-panel.win-collapsed .win-body {
+      display: none;
+    }
+
+    .travel-card .win-header {
+      border-bottom-color: rgba(255, 215, 0, 0.32);
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 11px 11px 0 0;
+    }
+    .travel-card .win-title { color: #ffd700; }
+    .travel-card.collapsed .win-header {
+      border-bottom: none;
+      border-radius: 11px;
+    }
+
+    .star-viewer-panel .win-header {
+      border-radius: 11px 11px 0 0;
+    }
+    .star-viewer-panel.win-collapsed .win-header {
+      border-bottom: none;
+      border-radius: 11px;
+    }
+
+    #distance-odometer .win-header {
+      padding: 5px 9px;
+      border-radius: 9px 9px 0 0;
+    }
+    #distance-odometer .win-title { font-size: 0.6rem; letter-spacing: 1.2px; }
+    #distance-odometer.win-collapsed .win-body { display: none; }
+    #distance-odometer.win-collapsed .win-header { border-bottom: none; border-radius: 9px; }
+
+    .win-closed {
+      display: none !important;
+    }
+
+    body.is-dragging-window {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body.is-dragging-window canvas {
+      pointer-events: none !important;
+    }
+
+    /* Window Docks */
+    .window-dock {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      background: rgba(11, 13, 23, 0.86);
+      border: 1px solid rgba(0, 212, 255, 0.32);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      box-sizing: border-box;
+    }
+    #dashboard-window-dock {
+      bottom: 14px;
+      right: 14px;
+      max-width: clamp(255px, 21.5vw, 350px);
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 5px 6px;
+      z-index: 900;
+    }
+    #universe-window-dock {
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 260px);
+      justify-content: center;
+      z-index: 2500;
+    }
+    .dock-pill {
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.65);
+      color: #00d4ff;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .dock-pill:hover {
+      background: rgba(0, 212, 255, 0.28);
+    }
+    .dock-pill.is-closed {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.2);
+      border-style: dashed;
+      color: #8892b0;
+    }
+    .dock-pill.is-closed:hover {
+      border-color: #00d4ff;
+      color: #00d4ff;
+    }
+    .dock-pill-reset {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+    }
+    .dock-pill-reset:hover {
+      background: rgba(255, 215, 0, 0.26);
+    }
+    @media (max-width: 900px) {
+      #universe-window-dock {
+        top: 54px;
+        max-width: calc(100vw - 24px);
+      }
+      .travel-card {
+        top: 108px;
+      }
+      .star-viewer-panel {
+        top: 108px;
+      }
+      .travel-card .win-body {
+        max-height: calc(100vh - 180px);
+      }
+      .star-viewer-panel .win-body {
+        max-height: calc(100vh - 260px);
+      }
     }
     #cosmic-infograph {
       position: fixed;
@@ -1119,7 +1404,17 @@
 
   <button id="mobile-toggle-btn" onclick="toggleMobileView()" data-i18n="mobile_view_solar">🌌 VIEW SOLAR SYSTEM</button>
 
-  <div id="solar-system-container">
+  <div id="solar-system-container" class="cosmic-window" data-win-id="solar" data-win-scope="dashboard">
+    <div class="win-header">
+      <div class="win-title-group">
+        <span class="win-grip" aria-hidden="true">⋮⋮</span>
+        <span class="win-title" data-i18n="win_solar">🪐 Solar System</span>
+      </div>
+      <div class="win-controls">
+        <button type="button" class="win-btn win-btn-min" onclick="window.toggleWindowCollapse('solar')" title="Minimize" aria-label="Minimize Solar System">−</button>
+        <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('solar')" title="Close" aria-label="Close Solar System">×</button>
+      </div>
+    </div>
     <div id="solar-controls">
       <button class="toggle-btn active" id="mode-cinematic" onclick="setOrbitMode('cinematic')" data-i18n="btn_cinematic">CINEMATIC</button>
       <button class="toggle-btn" id="btn-ff" onclick="toggleFastForward()" style="border-color:#ffd700; color:#ffd700;" data-i18n="btn_warp">⏩ WARP</button>
@@ -1136,88 +1431,123 @@
 
   <div id="travel-calc-view">
     <div id="beta-tag">Beta Version</div>
-    <button id="star-viewer-btn" onclick="window.openStarViewer()">Star Viewer</button>
-    <div id="distance-odometer">
-      <span class="odo-label">Distance from Earth</span>
-      <span class="odo-value" id="odo-val">0</span>
+    <button id="star-viewer-btn" onclick="window.openStarViewer()" data-i18n="star_viewer_title">Star Viewer</button>
+    <div id="universe-window-dock" class="window-dock" role="toolbar" aria-label="Universal View Windows">
+      <button type="button" class="dock-pill" data-dock-for="travel-calc" onclick="window.toggleWindowVisibility('travel-calc')" data-i18n="win_calc">🚀 Mission Calc</button>
+      <button type="button" class="dock-pill is-closed" data-dock-for="star-viewer" onclick="window.openStarViewer()" data-i18n="win_stars">✨ Star Viewer</button>
+      <button type="button" class="dock-pill" data-dock-for="distance-hud" onclick="window.toggleWindowVisibility('distance-hud')" data-i18n="win_dist">📏 Distance</button>
+      <button type="button" class="dock-pill dock-pill-reset" onclick="window.resetWindowLayout('universe')" title="Reset window positions" data-i18n="win_reset">↺ Reset</button>
+    </div>
+    <div id="distance-odometer" class="cosmic-window" data-win-id="distance-hud" data-win-scope="universe">
+      <div class="win-header">
+        <div class="win-title-group">
+          <span class="win-grip" aria-hidden="true">⋮⋮</span>
+          <span class="win-title" data-i18n="win_dist">📏 Distance</span>
+        </div>
+        <div class="win-controls">
+          <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('distance-hud')" title="Close" aria-label="Close Distance HUD">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <span class="odo-label" data-i18n="odo_dist_earth">Distance from Earth</span>
+        <span class="odo-value" id="odo-val">0</span>
+      </div>
     </div>
     <div id="universe-3d-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
     <button class="back-btn-ui" onclick="window.switchView('dashboard')">← BACK</button>
     
-    <div class="star-viewer-panel" id="star-viewer-panel">
-      <button class="close-panel-btn" onclick="window.openStarViewer()">×</button>
-      <h2 data-i18n="star_viewer_title">Star Viewer</h2>
-      
-      <label data-i18n="select_object">Search Object</label>
-      <select id="star-viewer-select" onchange="window.jumpToObject(this.value)">
-        <option value="">-- Select Object --</option>
-      </select>
-      
-      <div id="star-details" style="margin-top: 15px; font-size: 0.75rem; color: #fff; line-height: 1.5; border-top: 1px solid rgba(0, 212, 255, 0.2); padding-top: 15px; display: none; overflow-y: auto; max-height: 380px; padding-right: 5px;">
-        <div id="star-detail-name" style="font-weight: bold; color: #00d4ff; font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0, 212, 255, 0.1); padding-bottom: 5px;"></div>
-        <div id="star-detail-dist" style="margin-bottom: 10px; font-weight: bold; color: #ffd700;"></div>
-        
-        <div id="star-info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px;">
-           <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Size</span><span id="star-detail-size">--</span></div>
-           <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Mass</span><span id="star-detail-mass">--</span></div>
-           <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Constellation</span><span id="star-detail-const">--</span></div>
-           <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Discovered</span><span id="star-detail-discovery">--</span></div>
+    <div class="star-viewer-panel cosmic-window" id="star-viewer-panel" data-win-id="star-viewer" data-win-scope="universe">
+      <div class="win-header">
+        <div class="win-title-group">
+          <span class="win-grip" aria-hidden="true">⋮⋮</span>
+          <span class="win-title" data-i18n="star_viewer_title">Star Viewer</span>
         </div>
+        <div class="win-controls">
+          <button type="button" class="win-btn win-btn-min" onclick="window.toggleWindowCollapse('star-viewer')" title="Minimize" aria-label="Minimize Star Viewer">−</button>
+          <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('star-viewer')" title="Close" aria-label="Close Star Viewer">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <label data-i18n="select_object">Search Object</label>
+        <select id="star-viewer-select" onchange="window.jumpToObject(this.value)">
+          <option value="">-- Select Object --</option>
+        </select>
         
-        <div style="opacity:0.6; font-size:0.6rem; text-transform:uppercase; margin-bottom: 5px;">Interesting Facts</div>
-        <div id="star-detail-desc" style="font-style: italic; color: #ccc;"></div>
+        <div id="star-details" style="margin-top: 10px; font-size: 0.75rem; color: #fff; line-height: 1.5; border-top: 1px solid rgba(0, 212, 255, 0.2); padding-top: 12px; display: none; padding-right: 4px;">
+          <div id="star-detail-name" style="font-weight: bold; color: #00d4ff; font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid rgba(0, 212, 255, 0.1); padding-bottom: 5px;"></div>
+          <div id="star-detail-dist" style="margin-bottom: 10px; font-weight: bold; color: #ffd700;"></div>
+          
+          <div id="star-info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px;">
+             <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Size</span><span id="star-detail-size">--</span></div>
+             <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Mass</span><span id="star-detail-mass">--</span></div>
+             <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Constellation</span><span id="star-detail-const">--</span></div>
+             <div><span style="opacity:0.6; display:block; font-size:0.6rem; text-transform:uppercase;">Discovered</span><span id="star-detail-discovery">--</span></div>
+          </div>
+          
+          <div style="opacity:0.6; font-size:0.6rem; text-transform:uppercase; margin-bottom: 5px;">Interesting Facts</div>
+          <div id="star-detail-desc" style="font-style: italic; color: #ccc;"></div>
+        </div>
       </div>
     </div>
 
-    <div class="travel-card collapsed" id="travel-card">
-      <button class="toggle-card-btn" id="toggle-travel-card" onclick="window.toggleTravelCard()">+</button>
-      <h2 data-i18n="travel_calc_title">Universal View</h2>
-      
-      <label data-i18n="select_dest">Destination</label>
-      <select id="full-travel-dest">
-        <option value="384400" data-i18n="dest_moon">Moon</option>
-        <option value="54600000" data-i18n="dest_mars_min">Mars (Min)</option>
-        <option value="401000000" data-i18n="dest_mars_max">Mars (Max)</option>
-        <option value="AU" data-i18n="dest_sun">Sun (1 AU)</option>
-        <option value="628700000" data-i18n="dest_jupiter">Jupiter</option>
-        <option value="24000000000" data-i18n="dest_voyager">Voyager 1</option>
-        <option value="41340000000000" data-i18n="dest_alpha">Alpha Centauri</option>
-        <option value="56385000000000" data-i18n="dest_barnard">Barnard's Star</option>
-        <option value="74360000000000" data-i18n="dest_wolf">Wolf 359</option>
-        <option value="81363000000000" data-i18n="dest_sirius">Sirius</option>
-        <option value="158000000000000" data-i18n="dest_altair">Altair</option>
-        <option value="236500000000000" data-i18n="dest_vega">Vega</option>
-        <option value="302740000000000"  data-i18n="dest_canopus">Canopus</option>
-        <option value="4096000000000000" data-i18n="dest_polaris">Polaris</option>
-        <option value="5200000000000000" data-i18n="dest_antares">Antares</option>
-        <option value="6074000000000000" data-i18n="dest_betelgeuse">Betelgeuse</option>
-        <option value="8136000000000000" data-i18n="dest_rigel">Rigel</option>
-        <option value="23651826000000000000" data-i18n="dest_andromeda">Andromeda Galaxy</option>
-        <option value="198675340000000000000" data-i18n="dest_pinwheel">Pinwheel Galaxy (M101)</option>
-        <option value="4730365236290000000000">Cartwheel Galaxy (ESO 350-40)</option>
-        <option value="506149080283030000000" data-i18n="dest_m87">Messier 87 (Virgo A)</option>
-      </select>
-
-      <label data-i18n="enter_speed">Travel Speed</label>
-      <div class="speed-row">
-        <input type="number" id="full-travel-speed" value="100000">
-        <select id="full-travel-unit">
-          <option value="kmh">km/h</option>
-          <option value="kms">km/s</option>
-          <option value="c">% of Light</option>
-        </select>
-      </div>
-
-      <button id="full-calc-btn" onclick="window.runFullCalculation()" data-i18n="calc_btn">CALCULATE MISSION</button>
-
-      <div id="full-travel-results">
-        <div class="travel-res-box">
-          <span class="full-res-label" data-i18n="duration_label">Duration:</span>
-          <span class="full-res-val" id="full-res-duration">---</span>
+    <div class="travel-card collapsed cosmic-window" id="travel-card" data-win-id="travel-calc" data-win-scope="universe">
+      <div class="win-header">
+        <div class="win-title-group">
+          <span class="win-grip" aria-hidden="true">⋮⋮</span>
+          <span class="win-title" data-i18n="win_calc">🚀 Mission Calc</span>
         </div>
-        <div class="travel-res-box">
-          <span class="full-res-label" data-i18n="arrival_label">Arrival:</span>
-          <span class="full-res-val" id="full-res-arrival">---</span>
+        <div class="win-controls">
+          <button type="button" class="win-btn win-btn-min" id="toggle-travel-card" onclick="window.toggleTravelCard()" title="Expand / Minimize" aria-label="Expand or Minimize Mission Calculator">+</button>
+          <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('travel-calc')" title="Close" aria-label="Close Mission Calculator">×</button>
+        </div>
+      </div>
+      <div class="win-body">
+        <label data-i18n="select_dest">Destination</label>
+        <select id="full-travel-dest">
+          <option value="384400" data-i18n="dest_moon">Moon</option>
+          <option value="54600000" data-i18n="dest_mars_min">Mars (Min)</option>
+          <option value="401000000" data-i18n="dest_mars_max">Mars (Max)</option>
+          <option value="AU" data-i18n="dest_sun">Sun (1 AU)</option>
+          <option value="628700000" data-i18n="dest_jupiter">Jupiter</option>
+          <option value="24000000000" data-i18n="dest_voyager">Voyager 1</option>
+          <option value="41340000000000" data-i18n="dest_alpha">Alpha Centauri</option>
+          <option value="56385000000000" data-i18n="dest_barnard">Barnard's Star</option>
+          <option value="74360000000000" data-i18n="dest_wolf">Wolf 359</option>
+          <option value="81363000000000" data-i18n="dest_sirius">Sirius</option>
+          <option value="158000000000000" data-i18n="dest_altair">Altair</option>
+          <option value="236500000000000" data-i18n="dest_vega">Vega</option>
+          <option value="302740000000000"  data-i18n="dest_canopus">Canopus</option>
+          <option value="4096000000000000" data-i18n="dest_polaris">Polaris</option>
+          <option value="5200000000000000" data-i18n="dest_antares">Antares</option>
+          <option value="6074000000000000" data-i18n="dest_betelgeuse">Betelgeuse</option>
+          <option value="8136000000000000" data-i18n="dest_rigel">Rigel</option>
+          <option value="23651826000000000000" data-i18n="dest_andromeda">Andromeda Galaxy</option>
+          <option value="198675340000000000000" data-i18n="dest_pinwheel">Pinwheel Galaxy (M101)</option>
+          <option value="4730365236290000000000">Cartwheel Galaxy (ESO 350-40)</option>
+          <option value="506149080283030000000" data-i18n="dest_m87">Messier 87 (Virgo A)</option>
+        </select>
+
+        <label data-i18n="enter_speed">Travel Speed</label>
+        <div class="speed-row">
+          <input type="number" id="full-travel-speed" value="100000">
+          <select id="full-travel-unit">
+            <option value="kmh">km/h</option>
+            <option value="kms">km/s</option>
+            <option value="c">% of Light</option>
+          </select>
+        </div>
+
+        <button id="full-calc-btn" onclick="window.runFullCalculation()" data-i18n="calc_btn">CALCULATE MISSION</button>
+
+        <div id="full-travel-results">
+          <div class="travel-res-box">
+            <span class="full-res-label" data-i18n="duration_label">Duration:</span>
+            <span class="full-res-val" id="full-res-duration">---</span>
+          </div>
+          <div class="travel-res-box">
+            <span class="full-res-label" data-i18n="arrival_label">Arrival:</span>
+            <span class="full-res-val" id="full-res-arrival">---</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1239,7 +1569,18 @@
     Space travel calculator & Age in Seconds
   </h2>
 
-  <div class="container">
+  <div class="container cosmic-window" id="odometer-window" data-win-id="odometer" data-win-scope="dashboard">
+    <div class="win-header">
+      <div class="win-title-group">
+        <span class="win-grip" aria-hidden="true">⋮⋮</span>
+        <span class="win-title" data-i18n="win_odometer">📊 Cosmic Odometer</span>
+      </div>
+      <div class="win-controls">
+        <button type="button" class="win-btn win-btn-min" onclick="window.toggleWindowCollapse('odometer')" title="Minimize" aria-label="Minimize Odometer">−</button>
+        <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('odometer')" title="Close" aria-label="Close Odometer">×</button>
+      </div>
+    </div>
+    <div class="win-body">
     <div id="share-tooltip" data-i18n="copied">Link Copied!</div>
 
     <div class="controls-container">
@@ -1499,6 +1840,7 @@
       </a>
       <a href="https://github.com/rohanjadhav1880-glitch/cosmic-odometer" class="author-link">Created by @nemo7299</a>
     </div>
+    </div>
   </div>
 
   <div id="travel-gateway">
@@ -1507,9 +1849,18 @@
     </button>
   </div>
 
-  <div class="right-panel" id="milky-way-panel">
-    <h3 data-i18n="gal_context">🌌 GALACTIC CONTEXT</h3>
-
+  <div class="right-panel cosmic-window" id="milky-way-panel" data-win-id="galaxy" data-win-scope="dashboard">
+    <div class="win-header">
+      <div class="win-title-group">
+        <span class="win-grip" aria-hidden="true">⋮⋮</span>
+        <span class="win-title" data-i18n="gal_context">🌌 GALACTIC CONTEXT</span>
+      </div>
+      <div class="win-controls">
+        <button type="button" class="win-btn win-btn-min" onclick="window.toggleWindowCollapse('galaxy')" title="Minimize" aria-label="Minimize Galactic Context">−</button>
+        <button type="button" class="win-btn win-btn-close" onclick="window.closeWindow('galaxy')" title="Close" aria-label="Close Galactic Context">×</button>
+      </div>
+    </div>
+    <div class="win-body">
     <div class="galaxy-map" id="galaxy-map">
       <div id="galaxy-3d-container"></div>
       <div class="you-are-here-label" data-i18n="you_are_here">YOU ARE HERE</div>
@@ -1538,6 +1889,14 @@
         📊 VIEW DETAILED INFOGRAPHIC
       </button>
     </div>
+    </div>
+  </div>
+
+  <div id="dashboard-window-dock" class="window-dock" role="toolbar" aria-label="Dashboard Windows">
+    <button type="button" class="dock-pill" data-dock-for="solar" onclick="window.toggleWindowVisibility('solar')" data-i18n="win_solar">🪐 Solar System</button>
+    <button type="button" class="dock-pill" data-dock-for="odometer" onclick="window.toggleWindowVisibility('odometer')" data-i18n="win_odometer">📊 Odometer</button>
+    <button type="button" class="dock-pill" data-dock-for="galaxy" onclick="window.toggleWindowVisibility('galaxy')" data-i18n="win_galaxy">🌌 Galaxy</button>
+    <button type="button" class="dock-pill dock-pill-reset" onclick="window.resetWindowLayout('dashboard')" title="Reset window positions" data-i18n="win_reset">↺ Reset</button>
   </div>
 
   <div id="info-modal" class="infographic-modal">
@@ -2014,7 +2373,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Star Viewer",
+          select_object: "Search Object",
+          win_solar: "🪐 Solar System",
+          win_odometer: "📊 Odometer",
+          win_galaxy: "🌌 Galaxy",
+          win_calc: "🚀 Mission Calc",
+          win_stars: "✨ Star Viewer",
+          win_dist: "📏 Distance",
+          win_reset: "↺ Reset",
+          odo_dist_earth: "Distance from Earth"
         },
         fr: {
           title: "Odomètre cosmique",
@@ -2252,7 +2621,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Observateur d'Étoiles",
+          select_object: "Rechercher un objet",
+          win_solar: "🪐 Système Solaire",
+          win_odometer: "📊 Odomètre",
+          win_galaxy: "🌌 Galaxie",
+          win_calc: "🚀 Calculateur",
+          win_stars: "✨ Étoiles",
+          win_dist: "📏 Distance",
+          win_reset: "↺ Réinit.",
+          odo_dist_earth: "Distance depuis la Terre"
         },
         es: {
           title: "Odómetro Cósmico",
@@ -2492,7 +2871,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Visor Estelar",
+          select_object: "Buscar objeto",
+          win_solar: "🪐 Sistema Solar",
+          win_odometer: "📊 Odómetro",
+          win_galaxy: "🌌 Galaxia",
+          win_calc: "🚀 Misión",
+          win_stars: "✨ Estrellas",
+          win_dist: "📏 Distancia",
+          win_reset: "↺ Restablecer",
+          odo_dist_earth: "Distancia desde la Tierra"
         },
         jp: {
           title: "宇宙走行距離計",
@@ -2731,7 +3120,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "スタービューワー",
+          select_object: "天体を検索",
+          win_solar: "🪐 太陽系",
+          win_odometer: "📊 走行距離計",
+          win_galaxy: "🌌 銀河",
+          win_calc: "🚀 ミッション計算",
+          win_stars: "✨ 天体検索",
+          win_dist: "📏 距離",
+          win_reset: "↺ リセット",
+          odo_dist_earth: "地球からの距離"
         },
         pt: {
           title: "Odômetro Cósmico",
@@ -2971,7 +3370,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Visor Estelar",
+          select_object: "Selecionar Objeto",
+          win_solar: "🪐 Sistema Solar",
+          win_odometer: "📊 Odômetro",
+          win_galaxy: "🌌 Galáxia",
+          win_calc: "🚀 Missão",
+          win_stars: "✨ Estrelas",
+          win_dist: "📏 Distância",
+          win_reset: "↺ Resetar",
+          odo_dist_earth: "Distância da Terra"
         },
         de: {
           title: "Kosmisches Odometer",
@@ -3211,7 +3620,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Sternen-Viewer",
+          select_object: "Objekt suchen",
+          win_solar: "🪐 Sonnensystem",
+          win_odometer: "📊 Odometer",
+          win_galaxy: "🌌 Galaxie",
+          win_calc: "🚀 Mission",
+          win_stars: "✨ Sterne",
+          win_dist: "📏 Distanz",
+          win_reset: "↺ Reset",
+          odo_dist_earth: "Entfernung zur Erde"
         },
         it: {
           title: "Odometro Cosmico",
@@ -3450,7 +3869,17 @@
           dest_antares: "Antares",
           dest_polaris: "Polaris",
           dest_canopus: "Canopus",
-          dest_bubble_1000: "1,000 LY Boundary"
+          dest_bubble_1000: "1,000 LY Boundary",
+          star_viewer_title: "Visore Stellare",
+          select_object: "Cerca oggetto",
+          win_solar: "🪐 Sistema Solare",
+          win_odometer: "📊 Odometro",
+          win_galaxy: "🌌 Galassia",
+          win_calc: "🚀 Missione",
+          win_stars: "✨ Stelle",
+          win_dist: "📏 Distanza",
+          win_reset: "↺ Ripristina",
+          odo_dist_earth: "Distanza dalla Terra"
         },
         zh: {
           title: "宇宙里程表",
@@ -3690,7 +4119,17 @@
           dest_antares: "心宿二",
           dest_polaris: "北极星",
           dest_canopus: "老人星",
-          dest_bubble_1000: "1,000 光年边界"
+          dest_bubble_1000: "1,000 光年边界",
+          star_viewer_title: "星体查看器",
+          select_object: "搜索天体",
+          win_solar: "🪐 太阳系",
+          win_odometer: "📊 里程表",
+          win_galaxy: "🌌 银河系",
+          win_calc: "🚀 任务计算",
+          win_stars: "✨ 星体",
+          win_dist: "📏 距离",
+          win_reset: "↺ 重置",
+          odo_dist_earth: "距地球距离"
         },
         hi: {
           title: "कॉस्मिक ओडोमीटर (Cosmic Odometer)",
@@ -3913,9 +4352,412 @@
           dest_center: "आकाशगंगा केंद्र",
           dest_andromeda: "एंड्रोमेडा आकाशगंगा",
           dest_pinwheel: "पिनव्हील गैलेक्सी (M101)",
-          dest_m87: "मेसियर 87 (Virgo A)"
+          dest_m87: "मेसियर 87 (Virgo A)",
+          star_viewer_title: "स्टार व्यूअर",
+          select_object: "वस्तु खोजें",
+          win_solar: "🪐 सौर मंडल",
+          win_odometer: "📊 ओडोमीटर",
+          win_galaxy: "🌌 आकाशगंगा",
+          win_calc: "🚀 मिशन गणना",
+          win_stars: "✨ तारे",
+          win_dist: "📏 दूरी",
+          win_reset: "↺ रीसेट",
+          odo_dist_earth: "पृथ्वी से दूरी"
         }
       };
+
+      const WIN_STORAGE_KEY = "cosmic_window_layout_v1";
+      const WIN_CONFIG = {
+        solar: { id: "solar-system-container", scope: "dashboard", mode: "fixed", defaultOpen: true },
+        odometer: { id: "odometer-window", scope: "dashboard", mode: "translate", defaultOpen: true },
+        galaxy: { id: "milky-way-panel", scope: "dashboard", mode: "fixed", defaultOpen: true },
+        "travel-calc": { id: "travel-card", scope: "universe", mode: "fixed", defaultOpen: true },
+        "star-viewer": { id: "star-viewer-panel", scope: "universe", mode: "fixed", defaultOpen: false, useActiveClass: true },
+        "distance-hud": { id: "distance-odometer", scope: "universe", mode: "fixed", defaultOpen: true }
+      };
+      const SCOPE_Z = {
+        dashboard: { base: 20, next: 25, cap: 800 },
+        universe: { base: 2100, next: 2105, cap: 2450 }
+      };
+
+      function getWinEl(winId) {
+        const cfg = WIN_CONFIG[winId];
+        return cfg ? $(cfg.id) : null;
+      }
+
+      function isWindowOpen(winId) {
+        const cfg = WIN_CONFIG[winId];
+        const el = getWinEl(winId);
+        if (!cfg || !el) return false;
+        if (cfg.useActiveClass) return el.classList.contains("active");
+        return !el.classList.contains("win-closed");
+      }
+
+      function setCollapseBtnGlyph(winId, isCollapsed) {
+        const el = getWinEl(winId);
+        if (!el) return;
+        const btn = el.querySelector(".win-btn-min");
+        if (btn) btn.textContent = isCollapsed ? "+" : "−";
+      }
+
+      function notifyWindowShown(winId) {
+        if (winId === "solar") {
+          requestAnimationFrame(() => {
+            if (window.resizeSolar) window.resizeSolar();
+            if (window.animate3D) window.animate3D();
+          });
+        } else if (winId === "galaxy") {
+          requestAnimationFrame(() => {
+            if (window.resizeGalaxy) window.resizeGalaxy();
+            if (window.animateGalaxy) window.animateGalaxy();
+          });
+        }
+      }
+
+      function syncWindowDocks() {
+        Object.keys(WIN_CONFIG).forEach((winId) => {
+          const open = isWindowOpen(winId);
+          document.querySelectorAll(`[data-dock-for="${winId}"]`).forEach((pill) => {
+            pill.classList.toggle("is-closed", !open);
+            pill.setAttribute("aria-pressed", open ? "true" : "false");
+          });
+        });
+        const starBtn = $("star-viewer-btn");
+        if (starBtn) {
+          starBtn.classList.toggle("active", isWindowOpen("star-viewer"));
+        }
+      }
+
+      function saveWindowLayout() {
+        try {
+          const data = {};
+          Object.keys(WIN_CONFIG).forEach((winId) => {
+            const cfg = WIN_CONFIG[winId];
+            const el = getWinEl(winId);
+            if (!el) return;
+            const entry = {
+              closed: !isWindowOpen(winId),
+              collapsed: el.classList.contains(winId === "travel-calc" ? "collapsed" : "win-collapsed")
+            };
+            if (cfg.mode === "translate") {
+              const tState = el._winTranslate;
+              if (tState && (tState.x !== 0 || tState.y !== 0)) {
+                entry.tx = Math.round(tState.x);
+                entry.ty = Math.round(tState.y);
+              }
+            } else if (el.style.left && el.style.top) {
+              entry.left = Math.round(parseFloat(el.style.left));
+              entry.top = Math.round(parseFloat(el.style.top));
+            }
+            data[winId] = entry;
+          });
+          localStorage.setItem(WIN_STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {}
+      }
+
+      function bringWindowToFront(winId) {
+        const cfg = WIN_CONFIG[winId];
+        const el = getWinEl(winId);
+        if (!cfg || !el) return;
+        const zInfo = SCOPE_Z[cfg.scope];
+        if (zInfo.next >= zInfo.cap) {
+          const siblings = Object.keys(WIN_CONFIG)
+            .filter((k) => WIN_CONFIG[k].scope === cfg.scope)
+            .map((k) => getWinEl(k))
+            .filter(Boolean)
+            .sort((a, b) => (parseInt(a.style.zIndex || zInfo.base, 10) - parseInt(b.style.zIndex || zInfo.base, 10)));
+          siblings.forEach((node, idx) => {
+            node.style.zIndex = String(zInfo.base + idx);
+          });
+          zInfo.next = zInfo.base + siblings.length;
+        }
+        el.style.zIndex = String(zInfo.next++);
+      }
+
+      function clampWindowToViewport(winId) {
+        const cfg = WIN_CONFIG[winId];
+        const el = getWinEl(winId);
+        if (!cfg || !el || !isWindowOpen(winId)) return;
+        if (cfg.scope === "dashboard" && window.innerWidth <= 1200) return;
+
+        if (cfg.mode === "translate") {
+          const tState = el._winTranslate || { x: 0, y: 0 };
+          if (tState.x === 0 && tState.y === 0) return;
+          const rect = el.getBoundingClientRect();
+          let dx = 0;
+          let dy = 0;
+          if (rect.right > window.innerWidth - 8) dx = (window.innerWidth - 8) - rect.right;
+          if (rect.left + dx < 8) dx = 8 - rect.left;
+          if (rect.top > window.innerHeight - 44) dy = (window.innerHeight - 44) - rect.top;
+          if (rect.top + dy < 8 && tState.y < 0) dy = Math.min(-tState.y, 8 - rect.top);
+          if (dx !== 0 || dy !== 0) {
+            tState.x += dx;
+            tState.y += dy;
+            el._winTranslate = tState;
+            el.style.transform = `translate3d(${tState.x}px, ${tState.y}px, 0)`;
+          }
+          return;
+        }
+
+        if (!el.style.left || !el.style.top) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxTop = Math.max(8, window.innerHeight - 44);
+        const clampedLeft = Math.min(Math.max(8, parseFloat(el.style.left)), maxLeft);
+        const clampedTop = Math.min(Math.max(8, parseFloat(el.style.top)), maxTop);
+        el.style.left = clampedLeft + "px";
+        el.style.top = clampedTop + "px";
+      }
+
+      function clampAllWindows(scope) {
+        Object.keys(WIN_CONFIG).forEach((winId) => {
+          if (!scope || WIN_CONFIG[winId].scope === scope) {
+            clampWindowToViewport(winId);
+          }
+        });
+      }
+
+      function populateStarViewer() {
+        if (window.starViewerData.length === 0) return;
+        const select = $("star-viewer-select");
+        if (select && select.options.length <= 1) {
+          window.starViewerData.sort((a, b) => a.dist - b.dist);
+          window.starViewerData.forEach((item, index) => {
+            const opt = document.createElement("option");
+            opt.value = index;
+            const distText = item.dist >= 1e6 ? (item.dist / 1e6).toFixed(1) + "M LY" : item.dist.toLocaleString() + " LY";
+            opt.innerText = `${item.icon} ${item.name} (${distText})`;
+            select.appendChild(opt);
+          });
+        }
+      }
+
+      window.closeWindow = function(winId) {
+        const cfg = WIN_CONFIG[winId];
+        const el = getWinEl(winId);
+        if (!cfg || !el) return;
+        if (cfg.useActiveClass) el.classList.remove("active");
+        else el.classList.add("win-closed");
+        syncWindowDocks();
+        saveWindowLayout();
+      };
+
+      window.openWindow = function(winId) {
+        const cfg = WIN_CONFIG[winId];
+        const el = getWinEl(winId);
+        if (!cfg || !el) return;
+        if (cfg.useActiveClass) {
+          el.classList.add("active");
+          el.classList.remove("win-collapsed");
+          setCollapseBtnGlyph(winId, false);
+          populateStarViewer();
+        } else {
+          el.classList.remove("win-closed");
+          if (winId === "travel-calc" && el.classList.contains("collapsed")) {
+            el.classList.remove("collapsed");
+            setCollapseBtnGlyph(winId, false);
+          } else if (el.classList.contains("win-collapsed")) {
+            el.classList.remove("win-collapsed");
+            setCollapseBtnGlyph(winId, false);
+          }
+        }
+        bringWindowToFront(winId);
+        clampWindowToViewport(winId);
+        notifyWindowShown(winId);
+        syncWindowDocks();
+        saveWindowLayout();
+      };
+
+      window.toggleWindowVisibility = function(winId) {
+        if (isWindowOpen(winId)) window.closeWindow(winId);
+        else window.openWindow(winId);
+      };
+
+      window.toggleWindowCollapse = function(winId) {
+        const el = getWinEl(winId);
+        if (!el) return;
+        const collapseClass = (winId === "travel-calc") ? "collapsed" : "win-collapsed";
+        const isCollapsed = el.classList.toggle(collapseClass);
+        setCollapseBtnGlyph(winId, isCollapsed);
+        if (!isCollapsed) {
+          bringWindowToFront(winId);
+          clampWindowToViewport(winId);
+          notifyWindowShown(winId);
+        }
+        saveWindowLayout();
+      };
+
+      window.resetWindowLayout = function(scope) {
+        Object.keys(WIN_CONFIG).forEach((winId) => {
+          const cfg = WIN_CONFIG[winId];
+          if (scope && cfg.scope !== scope) return;
+          const el = getWinEl(winId);
+          if (!el) return;
+
+          el.style.left = "";
+          el.style.top = "";
+          el.style.right = "";
+          el.style.bottom = "";
+          el.style.margin = "";
+          el.style.transform = "";
+          el.style.zIndex = "";
+          el._winTranslate = { x: 0, y: 0 };
+
+          if (cfg.useActiveClass) {
+            el.classList.remove("win-collapsed");
+            setCollapseBtnGlyph(winId, false);
+          } else {
+            el.classList.remove("win-closed", "win-collapsed");
+            if (winId === "travel-calc") {
+              el.classList.add("collapsed");
+              setCollapseBtnGlyph(winId, true);
+            } else {
+              setCollapseBtnGlyph(winId, false);
+            }
+          }
+          if (cfg.defaultOpen) notifyWindowShown(winId);
+        });
+        syncWindowDocks();
+        saveWindowLayout();
+      };
+
+      function initWindowManager() {
+        Object.keys(WIN_CONFIG).forEach((winId) => {
+          const cfg = WIN_CONFIG[winId];
+          const el = getWinEl(winId);
+          if (!el) return;
+          el._winTranslate = { x: 0, y: 0 };
+
+          el.addEventListener("pointerdown", () => {
+            if (cfg.scope === "dashboard" && window.innerWidth <= 1200) return;
+            bringWindowToFront(winId);
+          });
+
+          const header = el.querySelector(".win-header");
+          if (!header) return;
+
+          header.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0) return;
+            if (e.target.closest("button, a, input, select, [data-no-drag]")) return;
+            if (cfg.scope === "dashboard" && window.innerWidth <= 1200) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            bringWindowToFront(winId);
+            document.body.classList.add("is-dragging-window");
+
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const rect = el.getBoundingClientRect();
+
+            if (cfg.mode === "translate") {
+              const baseTx = el._winTranslate.x || 0;
+              const baseTy = el._winTranslate.y || 0;
+
+              const onMove = (ev) => {
+                let dx = ev.clientX - startX;
+                let dy = ev.clientY - startY;
+                if (rect.width < window.innerWidth - 16) {
+                  dx = Math.min(Math.max(dx, 8 - rect.left), (window.innerWidth - 8) - rect.right);
+                }
+                dy = Math.min(Math.max(dy, 8 - rect.top), (window.innerHeight - 44) - rect.top);
+                const nx = baseTx + dx;
+                const ny = baseTy + dy;
+                el._winTranslate = { x: nx, y: ny };
+                el.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+              };
+
+              const onUp = () => {
+                window.removeEventListener("pointermove", onMove);
+                window.removeEventListener("pointerup", onUp);
+                window.removeEventListener("pointercancel", onUp);
+                document.body.classList.remove("is-dragging-window");
+                saveWindowLayout();
+              };
+
+              window.addEventListener("pointermove", onMove);
+              window.addEventListener("pointerup", onUp);
+              window.addEventListener("pointercancel", onUp);
+              return;
+            }
+
+            el.style.left = rect.left + "px";
+            el.style.top = rect.top + "px";
+            el.style.right = "auto";
+            el.style.bottom = "auto";
+            el.style.margin = "0";
+
+            const origLeft = rect.left;
+            const origTop = rect.top;
+            const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+            const maxTop = Math.max(8, window.innerHeight - 44);
+
+            const onMove = (ev) => {
+              const nextLeft = Math.min(Math.max(8, origLeft + (ev.clientX - startX)), maxLeft);
+              const nextTop = Math.min(Math.max(8, origTop + (ev.clientY - startY)), maxTop);
+              el.style.left = nextLeft + "px";
+              el.style.top = nextTop + "px";
+            };
+
+            const onUp = () => {
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              window.removeEventListener("pointercancel", onUp);
+              document.body.classList.remove("is-dragging-window");
+              saveWindowLayout();
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+            window.addEventListener("pointercancel", onUp);
+          });
+        });
+
+        try {
+          const raw = localStorage.getItem(WIN_STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            Object.keys(WIN_CONFIG).forEach((winId) => {
+              const cfg = WIN_CONFIG[winId];
+              const el = getWinEl(winId);
+              const entry = saved[winId];
+              if (!cfg || !el || !entry) return;
+
+              if (cfg.useActiveClass) {
+                el.classList.toggle("active", !entry.closed);
+              } else {
+                el.classList.toggle("win-closed", Boolean(entry.closed));
+              }
+
+              if (winId === "travel-calc") {
+                el.classList.toggle("collapsed", Boolean(entry.collapsed));
+                setCollapseBtnGlyph(winId, Boolean(entry.collapsed));
+              } else {
+                el.classList.toggle("win-collapsed", Boolean(entry.collapsed));
+                setCollapseBtnGlyph(winId, Boolean(entry.collapsed));
+              }
+
+              if (cfg.scope === "universe" || window.innerWidth > 1200) {
+                if (cfg.mode === "translate" && typeof entry.tx === "number" && typeof entry.ty === "number") {
+                  el._winTranslate = { x: entry.tx, y: entry.ty };
+                  el.style.transform = `translate3d(${entry.tx}px, ${entry.ty}px, 0)`;
+                } else if (cfg.mode === "fixed" && typeof entry.left === "number" && typeof entry.top === "number") {
+                  el.style.left = entry.left + "px";
+                  el.style.top = entry.top + "px";
+                  el.style.right = "auto";
+                  el.style.bottom = "auto";
+                  el.style.margin = "0";
+                }
+              }
+            });
+          }
+        } catch (err) {}
+
+        clampAllWindows();
+        syncWindowDocks();
+        window.addEventListener("resize", () => clampAllWindows());
+      }
 
       window.switchView = function(view) {
         const dashboard = document.querySelector(".container");
@@ -3926,7 +4768,7 @@
         const subtitle = document.querySelector("h2");
         const rightPanel = $("milky-way-panel");
         const mobileToggle = $("mobile-toggle-btn");
-        const starfield = $("starfield");
+        const dashboardDock = $("dashboard-window-dock");
 
         if (view === 'travel') {
           if (dashboard) dashboard.style.display = "none";
@@ -3934,6 +4776,7 @@
           if (subtitle) subtitle.style.display = "none";
           if (rightPanel) rightPanel.style.display = "none";
           if (mobileToggle) mobileToggle.style.display = "none";
+          if (dashboardDock) dashboardDock.style.display = "none";
           gateway.style.display = "none";
           solar.style.display = "none";
           travelView.style.display = "flex";
@@ -3942,8 +4785,11 @@
             init3DUniverse();
           }
 
-          if (window.animateUniverse && !window.universeAnimating) {
-            window.universeAnimating = true;
+          if (isWindowOpen("star-viewer")) populateStarViewer();
+          clampAllWindows("universe");
+          syncWindowDocks();
+
+          if (window.animateUniverse) {
             window.animateUniverse();
           }
           window.scrollTo(0,0);
@@ -3953,42 +4799,29 @@
           if (subtitle) subtitle.style.display = "";
           if (rightPanel) rightPanel.style.display = "";
           if (mobileToggle) mobileToggle.style.display = "";
+          if (dashboardDock) dashboardDock.style.display = "";
           gateway.style.display = "";
           solar.style.display = "";
           travelView.style.display = "none";
-          if (window.animate3D) window.animate3D();
-          if (window.animateGalaxy) window.animateGalaxy();
+          clampAllWindows("dashboard");
+          syncWindowDocks();
+          requestAnimationFrame(() => {
+            if (window.resizeSolar) window.resizeSolar();
+            if (window.resizeGalaxy) window.resizeGalaxy();
+            if (window.animate3D) window.animate3D();
+            if (window.animateGalaxy) window.animateGalaxy();
+          });
         }
       };
 
       window.toggleTravelCard = function() {
-        const card = $("travel-card");
-        const btn = $("toggle-travel-card");
-        const isCollapsed = card.classList.toggle("collapsed");
-        btn.innerText = isCollapsed ? "+" : "-";
+        window.toggleWindowCollapse("travel-calc");
       };
 
       window.starViewerData = [];
 
       window.openStarViewer = function() {
-        const panel = $("star-viewer-panel");
-        const isActive = panel.classList.toggle("active");
-        
-        if (isActive && window.starViewerData.length > 0) {
-          const select = $("star-viewer-select");
-          if (select.options.length <= 1) { // Only populate once
-            // Sort data by distance
-            window.starViewerData.sort((a, b) => a.dist - b.dist);
-            
-            window.starViewerData.forEach((item, index) => {
-              const opt = document.createElement("option");
-              opt.value = index;
-              let distText = item.dist >= 1e6 ? (item.dist/1e6).toFixed(1) + "M LY" : item.dist.toLocaleString() + " LY";
-              opt.innerText = `${item.icon} ${item.name} (${distText})`;
-              select.appendChild(opt);
-            });
-          }
-        }
+        window.toggleWindowVisibility("star-viewer");
       };
 
       window.jumpToObject = function(index) {
@@ -4252,7 +5085,10 @@
           document.body.classList.add("show-3d-on-mobile");
           if (window.animate3D) requestAnimationFrame(window.animate3D);
           btn.innerHTML = t("mobile_view_calc");
-          setTimeout(() => window.dispatchEvent(new Event("resize")), 50);
+          setTimeout(() => {
+            if (window.resizeSolar) window.resizeSolar();
+            window.dispatchEvent(new Event("resize"));
+          }, 50);
         } else {
           document.body.classList.remove("show-3d-on-mobile");
           btn.innerHTML = t("mobile_view_solar");
@@ -5242,6 +6078,7 @@
       });
 
       initData();
+      initWindowManager();
       updateRotation();
       updateDashboard();
       let lastTick = 0;
@@ -5337,7 +6174,7 @@
 
   <script>
     function init3DSolarSystem() {
-      if (window.solarInitialized) return;
+      if (window.solarInitialized || typeof THREE === "undefined" || !THREE.OrbitControls) return;
       window.solarInitialized = true;
       const container = document.getElementById("solar-system-container");
 
@@ -5745,12 +6582,11 @@
 
       let cinematicDaysElapsed = (Date.now() - J2000) / (1000 * 60 * 60 * 24);
 
-      let solarAnimating = false;
+      let solarRafId = null;
       function animate3D() {
-        solarAnimating = true;
+        solarRafId = null;
         const container = document.getElementById("solar-system-container");
-        if (!container || window.getComputedStyle(container).display === "none") {
-          solarAnimating = false;
+        if (!container || window.getComputedStyle(container).display === "none" || container.classList.contains("win-collapsed")) {
           return;
         }
 
@@ -5867,15 +6703,13 @@
         }
 
         renderer.render(scene, camera);
-        requestAnimationFrame(animate3D);
+        solarRafId = requestAnimationFrame(animate3D);
       }
-      window.animate3D = animate3D;
+      window.animate3D = function() {
+        if (!solarRafId) animate3D();
+      };
 
-      if (window.innerWidth >= 768) {
-        animate3D();
-      }
-
-      window.addEventListener("resize", () => {
+      function resizeSolar() {
         let currentWidth = container.clientWidth || window.innerWidth;
         let currentHeight = container.clientHeight || window.innerHeight;
 
@@ -5888,13 +6722,23 @@
         camera.aspect = currentWidth / currentHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(currentWidth, currentHeight);
-      });
+      }
+      window.resizeSolar = resizeSolar;
+
+      if (window.innerWidth >= 768) {
+        window.animate3D();
+      }
+
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(resizeSolar).observe(container);
+      }
+      window.addEventListener("resize", resizeSolar);
     }
 
     let galaxyScene, galaxyCamera, galaxyRenderer, galaxyParticles, earthMarker;
 
     function init3DGalaxy() {
-      if (window.galaxyInitialized) return;
+      if (window.galaxyInitialized || typeof THREE === "undefined" || !THREE.OrbitControls) return;
       window.galaxyInitialized = true;
       const container = document.getElementById("galaxy-3d-container");
       if (!container) return;
@@ -5903,14 +6747,16 @@
 
       galaxyScene = new THREE.Scene();
 
-      galaxyCamera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      const initW = container.clientWidth || 300;
+      const initH = container.clientHeight || 200;
+      galaxyCamera = new THREE.PerspectiveCamera(45, initW / initH, 0.1, 1000);
       galaxyCamera.position.set(0, 45, 60);
       galaxyCamera.lookAt(0, 0, 0);
 
       galaxyRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile });
       window.galaxyRenderer = galaxyRenderer;
       galaxyRenderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2));
-      galaxyRenderer.setSize(container.clientWidth, container.clientHeight);
+      galaxyRenderer.setSize(initW, initH);
       container.appendChild(galaxyRenderer.domElement);
 
       const coreGeo = new THREE.SphereGeometry(3, 32, 32);
@@ -5982,9 +6828,12 @@
       window.galaxyControls.enableDamping = true;
       window.galaxyControls.enableZoom = false;
 
+      let galaxyRafId = null;
       function animateGalaxy() {
+        galaxyRafId = null;
         const mapDiv = document.getElementById("galaxy-map");
-        if (!mapDiv || window.getComputedStyle(mapDiv).display === "none") {
+        const panelDiv = document.getElementById("milky-way-panel");
+        if (!mapDiv || window.getComputedStyle(mapDiv).display === "none" || (panelDiv && (window.getComputedStyle(panelDiv).display === "none" || panelDiv.classList.contains("win-collapsed")))) {
           window.galaxyAnimating = false;
           return;
         }
@@ -5994,8 +6843,6 @@
           window.PerfMonitor.applyScaling();
         }
 
-        requestAnimationFrame(animateGalaxy);
-
         galaxyParticles.rotation.y += 0.001;
 
         const pulse = 1 + Math.sin(Date.now() * 0.005) * 0.3;
@@ -6003,18 +6850,28 @@
 
         window.galaxyControls.update();
         galaxyRenderer.render(galaxyScene, galaxyCamera);
+        galaxyRafId = requestAnimationFrame(animateGalaxy);
       }
-      window.animateGalaxy = animateGalaxy;
+      window.animateGalaxy = function() {
+        if (!galaxyRafId) animateGalaxy();
+      };
 
-      animateGalaxy();
-
-      window.addEventListener("resize", () => {
+      function resizeGalaxy() {
         const mapDiv = document.getElementById("galaxy-map");
-        if (!mapDiv || mapDiv.clientWidth === 0) return;
+        if (!mapDiv || mapDiv.clientWidth === 0 || mapDiv.clientHeight === 0) return;
         galaxyCamera.aspect = mapDiv.clientWidth / mapDiv.clientHeight;
         galaxyCamera.updateProjectionMatrix();
         galaxyRenderer.setSize(mapDiv.clientWidth, mapDiv.clientHeight);
-      });
+      }
+      window.resizeGalaxy = resizeGalaxy;
+
+      window.animateGalaxy();
+
+      const mapDivEl = document.getElementById("galaxy-map");
+      if (mapDivEl && typeof ResizeObserver === "function") {
+        new ResizeObserver(resizeGalaxy).observe(mapDivEl);
+      }
+      window.addEventListener("resize", resizeGalaxy);
     }
 
     // init 3D a moment after load (lets layout settle)
@@ -6024,7 +6881,7 @@
     }, 500);
 
     function init3DUniverse() {
-      if (window.universeInitialized) return;
+      if (window.universeInitialized || typeof THREE === "undefined" || !THREE.OrbitControls) return;
       window.universeInitialized = true;
       const container = document.getElementById("universe-3d-container");
       if (!container) return;
@@ -6759,6 +7616,10 @@
       const onMouseMove = (event) => {
         const view = document.getElementById("travel-calc-view");
         if (!view || view.style.display !== "flex" || !universeRenderer) return;
+        if (document.body.classList.contains("is-dragging-window") || event.target !== universeRenderer.domElement) {
+          document.body.style.cursor = 'default';
+          return;
+        }
         
         const rect = universeRenderer.domElement.getBoundingClientRect(); 
         mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1; 
@@ -6780,7 +7641,9 @@
       };
       window.addEventListener('mousemove', onMouseMove);
 
-      window.animateUniverse = function() {
+      let universeRafId = null;
+      function renderUniverseFrame() {
+        universeRafId = null;
         const view = document.getElementById("travel-calc-view");
         if (!view || view.style.display !== "flex") {
           window.universeAnimating = false;
@@ -6792,7 +7655,6 @@
           window.PerfMonitor.applyScaling();
         }
 
-        requestAnimationFrame(window.animateUniverse);
         if (universeControls) universeControls.update(); 
         
         // Update Odometer
@@ -6814,6 +7676,10 @@
         if (universeRenderer && universeScene && universeCamera) {
           universeRenderer.render(universeScene, universeCamera);
         }
+        universeRafId = requestAnimationFrame(renderUniverseFrame);
+      }
+      window.animateUniverse = function() {
+        if (!universeRafId) renderUniverseFrame();
       };
 
       window.addEventListener("resize", () => {
